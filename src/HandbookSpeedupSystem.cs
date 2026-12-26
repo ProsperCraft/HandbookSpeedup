@@ -14,6 +14,8 @@ public sealed class HandbookSpeedupSystem : ModSystem
     public override void StartClientSide(ICoreClientAPI api)
     {
         harmony = new Harmony(Id);
+        HandbookCache.Reset();
+        Try("separate handbook recipe cache", () => HandbookCache.Patch(harmony, api.ModLoader.GetMod("aculinaryartillery")?.Systems.FirstOrDefault()?.GetType().Assembly));
         Try("faster item names", () => FastLang.Patch(harmony));
         if (api.ModLoader.GetMod("questline")?.Systems.FirstOrDefault()?.GetType().Assembly is { } questline)
             Try("background index for Questline", () => new QuestlineIndex(api, Mod.Logger, questline).Patch(harmony));
@@ -29,5 +31,6 @@ public sealed class HandbookSpeedupSystem : ModSystem
     {
         QuestlineIndex.Stop();
         harmony?.UnpatchAll(Id);
+        HandbookCache.Reset();
     }
 }

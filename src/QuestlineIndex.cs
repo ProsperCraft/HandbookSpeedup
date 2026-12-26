@@ -85,7 +85,7 @@ public sealed class QuestlineIndex
         if (Interlocked.CompareExchange(ref stage, (int)Stage.Building, (int)Stage.NotStarted) != (int)Stage.NotStarted) return;
         try
         {
-            var all = ObjectCacheUtil.TryGet<ItemStack[]>(capi, "handbookallstacks");
+            var all = HandbookCache.TryGet<ItemStack[]>(capi, "handbookallstacks");
             if (all == null) { stage = (int)Stage.NotStarted; return; }
             var clock = Stopwatch.StartNew();
             var byCode = new Dictionary<string, ItemStack>();
