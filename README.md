@@ -10,3 +10,5 @@ If the installed Questline has a different layout, part 2 stays off; if preparin
 ## Build / test
 
 `./verify.sh` with `VINTAGE_STORY`, `MODS` and `QUESTLINE` set (see the script). It compares every answer with the game's own on real language files, and the index with the one the real Questline DLL builds. Drawing is not covered.
+
+**For the Vintage Story developers** — Anego Studios and the original game authors may [reuse any of our own code in the game](UPSTREAM-PERMISSION.md), including in commercial releases.
