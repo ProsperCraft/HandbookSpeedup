@@ -1,0 +1,7 @@
+{
+  "type": "code", "modid": "prosperhandbookspeedup", "name": "Handbook Speedup",
+  "authors": ["ProsperCraft"], "version": "1.0.1", "side": "Universal",
+  "requiredOnClient": true, "requiredOnServer": false,
+  "description": "Removes the long freeze when the handbook is first opened in large modpacks, including with Questline.",
+  "dependencies": { "game": "1.22.7", "survival": "1.22.7" }
+}
